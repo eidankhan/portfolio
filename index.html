@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eidan Khan — Backend & Full-Stack Engineer</title>
+<meta name="description" content="Backend & Full-Stack Engineer specialising in high-throughput FinTech distributed systems. 6+ years building at scale.">
+<meta property="og:title" content="Eidan Khan — Backend Engineer">
+<meta property="og:description" content="Building the distributed systems that move money at scale. 15M+ users, €400M+ partner revenue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #080D1A;
+  --bg-card:  #0D1526;
+  --bg-card2: #111D33;
+  --border:   rgba(255,255,255,0.07);
+  --bh:       rgba(34,211,238,0.28);
+  --t1: #E8EDF5;
+  --t2: #7D8FA9;
+  --t3: #4A5A72;
+  --cy: #22D3EE;
+  --in: #818CF8;
+  --cy10: rgba(34,211,238,0.1);
+  --in10: rgba(129,140,248,0.1);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--bg); color:var(--t1);
+  font-family:'Inter',-apple-system,sans-serif;
+  line-height:1.6; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a { color:inherit; text-decoration:none; }
+
+/* ── NAV ────────────────────── */
+.nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  padding:1.25rem 5%;
+  display:flex; align-items:center; justify-content:space-between;
+  transition:background .3s, box-shadow .3s;
+}
+.nav.scrolled {
+  background:rgba(8,13,26,.93);
+  backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--border);
+}
+.nav-brand {
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700; font-size:1.15rem;
+  letter-spacing:-.03em; color:var(--t1);
+}
+.nav-brand em { color:var(--cy); font-style:normal; }
+.nav-links { display:flex; align-items:center; gap:2rem; list-style:none; }
+.nav-links a {
+  color:var(--t2); font-size:.82rem; font-weight:500;
+  letter-spacing:.02em; transition:color .2s;
+}
+.nav-links a:hover { color:var(--t1); }
+.nav-cta {
+  border:1px solid var(--cy) !important;
+  color:var(--cy) !important;
+  padding:.36rem 1.1rem; border-radius:4px;
+  transition:background .2s, color .2s !important;
+}
+.nav-cta:hover { background:var(--cy) !important; color:var(--bg) !important; }
+
+/* ── HERO ───────────────────── */
+.hero {
+  min-height:100vh; position:relative;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:0 5%; overflow:hidden;
+}
+#pcanvas { position:absolute; inset:0; pointer-events:none; opacity:.38; }
+.hero-inner { position:relative; z-index:2; max-width:880px; }
+
+.badge {
+  display:inline-flex; align-items:center; gap:.65rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem; color:var(--t2); letter-spacing:.12em;
+  text-transform:uppercase; margin-bottom:1.8rem;
+}
+.badge-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:#22C55E;
+  box-shadow:0 0 0 3px rgba(34,197,94,.22);
+  animation:dpulse 2.5s ease-in-out infinite;
+}
+@keyframes dpulse {
+  0%,100% { box-shadow:0 0 0 3px rgba(34,197,94,.22); }
+  50%      { box-shadow:0 0 0 8px rgba(34,197,94,.06); }
+}
+
+.hero-name {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(3.2rem,9vw,7rem);
+  font-weight:800; letter-spacing:-.05em; line-height:.92;
+  color:var(--t1); margin-bottom:1.1rem;
+}
+.hero-name em { color:var(--cy); font-style:normal; }
+
+.hero-role {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(1.1rem,2.8vw,1.6rem);
+  font-weight:500; color:var(--t2); letter-spacing:-.02em;
+  margin-bottom:1.5rem; min-height:2.3rem;
+  display:flex; align-items:center; gap:.3rem;
+}
+.typed { color:var(--in); }
+.cur {
+  display:inline-block; width:2px; height:1.05em;
+  background:var(--cy); margin-left:2px;
+  animation:blink 1s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.hero-tag {
+  font-size:.975rem; color:var(--t2); line-height:1.78;
+  max-width:530px; margin-bottom:2.5rem;
+}
+.hero-tag strong { color:var(--t1); font-weight:600; }
+
+.hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+
+.btn {
+  display:inline-block; font-size:.85rem; font-weight:600;
+  letter-spacing:.01em; padding:.72rem 1.8rem; border-radius:5px;
+  transition:transform .15s, opacity .2s, background .2s, border-color .2s;
+}
+.btn:hover { transform:translateY(-2px); }
+.btn-fill { background:var(--cy); color:var(--bg); }
+.btn-fill:hover { opacity:.88; }
+.btn-ghost {
+  background:transparent; color:var(--t1);
+  border:1px solid var(--border);
+}
+.btn-ghost:hover { border-color:var(--t3); }
+
+.scroll-cue {
+  position:absolute; bottom:2.5rem; left:5%;
+  display:flex; align-items:center; gap:.8rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.63rem; color:var(--t3); letter-spacing:.12em; text-transform:uppercase;
+}
+.scroll-line {
+  width:2rem; height:1px;
+  background:linear-gradient(to right, var(--t3), transparent);
+}
+
+/* ── STATS BAND ─────────────── */
+.stats {
+  background:var(--bg-card);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:2.5rem 5%;
+  display:grid; grid-template-columns:repeat(5,1fr); gap:1.5rem;
+}
+.stat { text-align:center; }
+.stat-v {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2.15rem; font-weight:800; letter-spacing:-.04em;
+  color:var(--cy); line-height:1; margin-bottom:.35rem;
+}
+.stat-l {
+  font-family:'JetBrains Mono',monospace;
+  font-size:.62rem; color:var(--t2);
+  letter-spacing:.1em; text-transform:uppercase;
+}
+
+/* ── SECTION SHELL ──────────── */
+.sec { padding:6rem 5%; }
+.sec-alt { background:var(--bg-card); }
+
+.ey {
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem; color:var(--cy);
+  letter-spacing:.22em; text-transform:uppercase; margin-bottom:.75rem;
+}
+.sh {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(1.7rem,4vw,2.4rem);
+  font-weight:700; letter-spacing:-.035em;
+  color:var(--t1); margin-bottom:3rem;
+}
+
+/* ── ABOUT ──────────────────── */
+.about-grid {
+  display:grid; grid-template-columns:3fr 2fr;
+  gap:5rem; align-items:start;
+}
+.about-text p {
+  color:var(--t2); font-size:.975rem;
+  line-height:1.82; margin-bottom:1.1rem;
+}
+.about-text strong { color:var(--t1); font-weight:600; }
+.about-cards { display:flex; flex-direction:column; gap:1rem; }
+.acard {
+  background:var(--bg-card2);
+  border:1px solid var(--border);
+  border-left:3px solid var(--cy);
+  border-radius:0 6px 6px 0;
+  padding:1.2rem 1.4rem;
+}
+.acard h4 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.875rem; font-weight:700;
+  color:var(--t1); margin-bottom:.25rem;
+}
+.acard p { font-size:.8rem; color:var(--t2); line-height:1.55; }
+
+/* ── TIMELINE ───────────────── */
+.tl { position:relative; padding-left:1.8rem; }
+.tl::before {
+  content:''; position:absolute; left:0; top:6px; bottom:0;
+  width:1px; background:var(--border);
+}
+.tli { position:relative; padding-bottom:2.8rem; }
+.tldot {
+  position:absolute; left:-1.8rem; top:.4rem;
+  width:9px; height:9px; border-radius:50%;
+  background:var(--bg-card); border:2px solid var(--t3);
+  transform:translateX(-4px);
+}
+.tldot.active {
+  background:var(--cy); border-color:var(--cy);
+  box-shadow:0 0 0 5px rgba(34,211,238,.13);
+  animation:pdot 2.5s ease-in-out infinite;
+}
+@keyframes pdot {
+  0%,100% { box-shadow:0 0 0 5px rgba(34,211,238,.13); }
+  50%      { box-shadow:0 0 0 11px rgba(34,211,238,.04); }
+}
+.tldate {
+  font-family:'JetBrains Mono',monospace;
+  font-size:.67rem; color:var(--t3); margin-bottom:.3rem;
+}
+.tlco {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.1rem; font-weight:700; color:var(--t1); margin-bottom:.12rem;
+}
+.tlro { font-size:.84rem; color:var(--cy); font-weight:500; margin-bottom:.75rem; }
+.tlul { list-style:none; display:flex; flex-direction:column; gap:.42rem; }
+.tlul li {
+  font-size:.84rem; color:var(--t2); line-height:1.55;
+  padding-left:1.1rem; position:relative;
+}
+.tlul li::before {
+  content:'▸'; position:absolute; left:0; top:.1rem;
+  color:var(--t3); font-size:.6rem;
+}
+
+/* ── SKILLS ─────────────────── */
+.skill-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.25rem;
+}
+.skcard {
+  background:var(--bg);
+  border:1px solid var(--border); border-radius:8px; padding:1.6rem;
+  transition:border-color .2s, transform .2s;
+}
+.skcard:hover { border-color:var(--bh); transform:translateY(-2px); }
+.skico { font-size:1.4rem; margin-bottom:.85rem; }
+.sktit {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.9rem; font-weight:700; color:var(--t1); margin-bottom:.9rem;
+}
+.tags { display:flex; flex-wrap:wrap; gap:.4rem; }
+.tag {
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem; color:var(--t2);
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  padding:.24rem .6rem; border-radius:3px;
+  transition:color .2s, border-color .2s;
+}
+.tag:hover { color:var(--cy); border-color:rgba(34,211,238,.25); }
+
+/* ── PROJECTS ───────────────── */
+.proj-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:1.5rem;
+}
+.prjcard {
+  background:var(--bg-card2);
+  border:1px solid var(--border); border-radius:10px; padding:2rem;
+  position:relative; overflow:hidden;
+  transition:border-color .2s, transform .2s;
+}
+.prjcard::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, var(--cy), var(--in));
+}
+.prjcard:hover { border-color:var(--bh); transform:translateY(-3px); }
+.prjbadge {
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.62rem; color:var(--cy); letter-spacing:.14em;
+  text-transform:uppercase; background:var(--cy10);
+  border:1px solid rgba(34,211,238,.2);
+  padding:.22rem .6rem; border-radius:3px; margin-bottom:1rem;
+}
+.prjname {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.35rem; font-weight:700; letter-spacing:-.025em;
+  color:var(--t1); margin-bottom:.5rem;
+}
+.prjdesc { font-size:.85rem; color:var(--t2); line-height:1.72; margin-bottom:1.25rem; }
+.prjstack { display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:1.5rem; }
+.prjlink {
+  color:var(--cy); font-size:.82rem; font-weight:600; letter-spacing:.02em;
+  display:inline-flex; align-items:center; gap:.4rem;
+  transition:gap .2s;
+}
+.prjlink:hover { gap:.7rem; }
+
+/* ── WRITING ─────────────────── */
+.writing-head {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  flex-wrap:wrap; gap:1.5rem; margin-bottom:2.5rem;
+}
+.writing-head > div .sh { margin-bottom:0; }
+.wgrid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.2rem;
+}
+.wcard {
+  background:var(--bg-card);
+  border:1px solid var(--border); border-radius:8px; padding:1.5rem;
+  display:flex; flex-direction:column; gap:.7rem;
+  transition:border-color .2s, transform .2s;
+}
+.wcard:hover { border-color:rgba(129,140,248,.3); transform:translateY(-2px); }
+.wtopic {
+  font-family:'JetBrains Mono',monospace;
+  font-size:.62rem; color:var(--in); letter-spacing:.15em; text-transform:uppercase;
+}
+.wtit {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.95rem; font-weight:600; color:var(--t1); line-height:1.4;
+}
+.wmeta { font-size:.72rem; color:var(--t3); font-family:'JetBrains Mono',monospace; }
+
+/* ── CONTACT ─────────────────── */
+.con-inner { max-width:600px; margin:0 auto; text-align:center; }
+.con-sub {
+  font-size:.975rem; color:var(--t2); line-height:1.78; margin-bottom:2.5rem;
+}
+.con-grid {
+  display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;
+}
+.con-btn {
+  display:flex; align-items:center; gap:.65rem;
+  color:var(--t2); background:var(--bg-card2);
+  border:1px solid var(--border);
+  padding:.8rem 1.5rem; border-radius:6px; font-size:.84rem;
+  transition:color .2s, border-color .2s, transform .15s;
+}
+.con-btn:hover { color:var(--t1); border-color:var(--t3); transform:translateY(-2px); }
+
+/* ── FOOTER ──────────────────── */
+footer {
+  padding:2rem 5%;
+  border-top:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:1rem;
+}
+.ft {
+  font-family:'JetBrains Mono',monospace;
+  font-size:.67rem; color:var(--t3); letter-spacing:.06em;
+}
+.fl { display:flex; gap:1.5rem; list-style:none; }
+.fl a {
+  font-family:'JetBrains Mono',monospace;
+  font-size:.67rem; color:var(--t3); letter-spacing:.06em;
+  transition:color .2s;
+}
+.fl a:hover { color:var(--t2); }
+
+/* ── RESPONSIVE ──────────────── */
+@media(max-width:900px) {
+  .about-grid { grid-template-columns:1fr; gap:2.5rem; }
+  .stats { grid-template-columns:repeat(3,1fr); }
+}
+@media(max-width:640px) {
+  .nav-links { display:none; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .sec { padding:4rem 5%; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#home" class="nav-brand">Eidan<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="mailto:eidan.khan659@gmail.com" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas id="pcanvas"></canvas>
+  <div class="hero-inner">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Open to opportunities · Targeting Germany
+    </div>
+    <h1 class="hero-name">Eidan<br><em>Khan</em></h1>
+    <div class="hero-role">
+      I build <span class="typed" id="typed">&nbsp;</span><span class="cur"></span>
+    </div>
+    <p class="hero-tag">
+      Backend &amp; Full-Stack Engineer specialising in <strong>FinTech</strong> — designing the
+      <strong>distributed systems</strong> that move money at scale. Currently serving
+      <strong>15M+ active users</strong> across 9 countries at Plebicom.
+    </p>
+    <div class="hero-btns">
+      <a href="#experience" class="btn btn-fill">View My Work</a>
+      <a href="mailto:eidan.khan659@gmail.com" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span class="scroll-line"></span>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-v">15M+</div><div class="stat-l">Active Users</div></div>
+  <div class="stat"><div class="stat-v">€400M+</div><div class="stat-l">Partner Revenue</div></div>
+  <div class="stat"><div class="stat-v">99.9%</div><div class="stat-l">Platform Uptime</div></div>
+  <div class="stat"><div class="stat-v">35+</div><div class="stat-l">Technical Articles</div></div>
+  <div class="stat"><div class="stat-v">6+</div><div class="stat-l">Years Experience</div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="ey">About</div>
+  <h2 class="sh">The engineer behind the systems</h2>
+  <div class="about-grid"><div class="about-text">
+  <p>I'm a <strong>Senior Software Engineer</strong> and <strong>Solutions Architect</strong> with over six years of experience designing mission-critical distributed systems. My work focuses on <strong>high-throughput API design, Java microservices, and FinTech reliability</strong>—building resilient architectures where data integrity is non-negotiable.</p>
+
+  <p>Currently at <strong>Plebicom</strong>, I engineer the backend systems powering a loyalty platform for 15M+ users, underpinning <strong>€400M+ in annual partner revenue</strong>. Beyond enterprise architecture, I actively build B2B SaaS tools like <em>Transcripto</em> and write technical deep-dives for a global developer audience.</p>
+
+  <p>I hold an <strong>MSc in Computer Science (AI &amp; Data Science)</strong> from Ulster University. I am currently seeking senior architectural roles, with a strong preference for <strong>global remote-first teams</strong> or international opportunities offering <strong>visa sponsorship</strong>.</p>
+</div>
+    <div class="about-cards">
+      <div class="acard">
+        <h4>🏦 FinTech-First Engineering</h4>
+        <p>Audit-ready, fault-tolerant, always-on architectures for financial platforms where data integrity is non-negotiable.</p>
+      </div>
+      <div class="acard">
+        <h4>🌍 Global Scale</h4>
+        <p>Production systems deployed across 9 countries, serving millions of concurrent users under SLA-grade availability.</p>
+      </div>
+      <div class="acard">
+        <h4>🚀 Builder Mindset</h4>
+        <p>From microservices architecture to solo SaaS launches — I close the loop between design, build, and ship.</p>
+      </div>
+      <div class="acard">
+        <h4>✍️ Knowledge Sharer</h4>
+        <p>35+ in-depth articles on Java, Spring Boot &amp; Microservices. I teach what I build and build what I understand deeply.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec sec-alt" id="experience">
+  <div class="ey">Career</div>
+  <h2 class="sh">Experience</h2>
+  <div class="tl">
+
+    <div class="tli">
+      <div class="tldot active"></div>
+      <div class="tldate">Sep 2025 – Present · Paris, France (Remote)</div>
+      <div class="tlco">Plebicom</div>
+      <div class="tlro">Software Engineer (Contract)</div>
+      <ul class="tlul">
+        <li>Engineering microservices and REST APIs for a FinTech loyalty platform serving 15M+ active e-shoppers across 9 countries and 3,000+ merchant partners.</li>
+        <li>Building high-throughput integrations for Banking and Insurance sectors, supporting a performance model driving €400M+ in annual partner revenue.</li>
+        <li>Optimising core platform integrations for high availability, SLA compliance, and real-time cashback processing at scale.</li>
+        <li>Enhancing distributed systems architecture for massive-scale offer diffusion and merchant onboarding workflows.</li>
+      </ul>
+    </div>
+
+    <div class="tli">
+      <div class="tldot"></div>
+      <div class="tldate">Apr 2023 – Present · Remote</div>
+      <div class="tlco">Medium / javajams.org</div>
+      <div class="tlro">Technical Writer — Java &amp; Backend Engineering</div>
+      <ul class="tlul">
+        <li>Published 35+ in-depth articles on Java, Spring Boot, and Microservices — building an audience of 370+ global developers.</li>
+        <li>Cover advanced backend topics: RESTful API design, microservice communication patterns, and Spring ecosystem best practices.</li>
+      </ul>
+    </div>
+
+    <div class="tli">
+      <div class="tldot"></div>
+      <div class="tldate">Sep 2022 – Apr 2023 · Pakistan</div>
+      <div class="tlco">360Factors, Inc.</div>
+      <div class="tlro">Software Engineer</div>
+      <ul class="tlul">
+        <li>Improved application performance by 30% through Java/Spring Boot optimisation and memory management on the Predict360 compliance platform.</li>
+        <li>Architected backend services reducing inter-service data latency by 25%; achieved 40% efficiency gain in complex SQL query execution.</li>
+        <li>Automated Kubernetes deployments via GitHub Actions CI/CD pipeline across 5+ services in a regulated environment.</li>
+      </ul>
+    </div>
+
+    <div class="tli">
+      <div class="tldot"></div>
+      <div class="tldate">Jan 2022 – Sep 2022 · Dubai</div>
+      <div class="tlco">Avanza Solutions</div>
+      <div class="tlro">Technical Consultant</div>
+      <ul class="tlul">
+        <li>Enhanced the Unison ACE AI-powered CRM/CXM platform, improving backend workflow efficiency by 20% and cutting manual complaint resolution time by 30%.</li>
+        <li>Built robust JSON data exchange services and optimised integration logic, cutting system response times by 10%.</li>
+      </ul>
+    </div>
+
+    <div class="tli">
+      <div class="tldot"></div>
+      <div class="tldate">May 2020 – Jan 2022 · Pakistan</div>
+      <div class="tlco">TeReSol Pvt Ltd</div>
+      <div class="tlro">Software Design Engineer</div>
+      <ul class="tlul">
+        <li>Migrated legacy systems to Quarkus (cloud-native Java), improving uptime by 35% for Bank Al-Habib's core banking workflows.</li>
+        <li>Built secure interbank communication APIs with 99.99% SLA compliance; reduced server response time by 20% via backend refactoring.</li>
+      </ul>
+    </div>
+
+    <div class="tli" style="padding-bottom:0">
+      <div class="tldot"></div>
+      <div class="tldate">Sep 2023 – Sep 2024 · Belfast, UK</div>
+      <div class="tlco">Ulster University</div>
+      <div class="tlro">MSc Computer Science — AI &amp; Data Science</div>
+      <ul class="tlul">
+        <li>Focus areas: Advanced Backend Technologies, Machine Learning, and Data Forecasting.</li>
+        <li>Undergraduate: BSc Software Engineering — Mehran University of Engineering &amp; Technology (2016–2020).</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="ey">Tech Stack</div>
+  <h2 class="sh">Skills &amp; Technologies</h2>
+  <div class="skill-grid">
+    <div class="skcard">
+      <div class="skico">☕</div>
+      <div class="sktit">Java Backend &amp; Frameworks</div>
+      <div class="tags">
+        <span class="tag">Java 17/21/24</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">Spring MVC</span>
+        <span class="tag">Quarkus</span>
+        <span class="tag">Hibernate/JPA</span>
+        <span class="tag">RESTful APIs</span>
+        <span class="tag">GraphQL</span>
+        <span class="tag">WebSockets</span>
+        <span class="tag">TDD / JUnit</span>
+        <span class="tag">Resilience4j</span>
+      </div>
+    </div>
+    <div class="skcard">
+      <div class="skico">🐍</div>
+      <div class="sktit">Python &amp; SaaS Stack</div>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">SQLAlchemy</span>
+        <span class="tag">asyncio</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Redis</span>
+        <span class="tag">JWT Auth</span>
+        <span class="tag">Brevo</span>
+        <span class="tag">Nginx</span>
+        <span class="tag">Docker</span>
+      </div>
+    </div>
+    <div class="skcard">
+      <div class="skico">⚙️</div>
+      <div class="sktit">Architecture &amp; DevOps</div>
+      <div class="tags">
+        <span class="tag">Microservices</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Kafka</span>
+        <span class="tag">RabbitMQ</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">OpenShift</span>
+        <span class="tag">Grafana</span>
+        <span class="tag">AWS</span>
+        <span class="tag">GCP</span>
+      </div>
+    </div>
+    <div class="skcard">
+      <div class="skico">🗄️</div>
+      <div class="sktit">Databases &amp; Frontend</div>
+      <div class="tags">
+        <span class="tag">Oracle</span>
+        <span class="tag">MS SQL Server</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Redis</span>
+        <span class="tag">React.js</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">JDBC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec sec-alt" id="projects">
+  <div class="ey">Side Projects</div>
+  <h2 class="sh">What I build on my own time</h2>
+  <div class="proj-grid">
+
+    <div class="prjcard">
+      <span class="prjbadge">Live · SaaS</span>
+      <div class="prjname">Transcripto</div>
+      <p class="prjdesc">A production SaaS that extracts, searches, and exports YouTube transcripts at scale. Built with a focus on async performance, secure multi-tenant auth, and a clean API-first architecture. Handles everything from JWT-based user sessions and OTP email verification to bulk transcript exports.</p>
+      <div class="prjstack">
+        <span class="tag">Python</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Redis</span>
+        <span class="tag">JWT</span>
+        <span class="tag">Brevo OTP</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Nginx</span>
+        <span class="tag">Vanilla JS</span>
+      </div>
+      <a href="https://transcripto.dev" target="_blank" rel="noopener" class="prjlink">Visit Transcripto →</a>
+    </div>
+
+    <div class="prjcard">
+      <span class="prjbadge">Ongoing · Consulting</span>
+      <div class="prjname">Independent Software Consulting</div>
+      <p class="prjdesc">100+ custom software projects delivered for international clients — spanning Java backends, Spring Boot microservices, database design, and full-stack web applications. End-to-end ownership: requirements gathering, architecture decisions, development, and delivery. Consistently rated 4.9 stars.</p>
+      <div class="prjstack">
+        <span class="tag">Java</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">React</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">REST APIs</span>
+      </div>
+      <a href="https://linkedin.com/in/eidancodez" target="_blank" rel="noopener" class="prjlink">LinkedIn Profile →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- WRITING -->
+<section class="sec" id="writing">
+  <div class="writing-head">
+    <div>
+      <div class="ey">Medium · javajams.org</div>
+      <h2 class="sh">Technical Writing</h2>
+    </div>
+    <a href="https://medium.com/@eidankhan65" target="_blank" rel="noopener" class="btn btn-ghost" style="flex-shrink:0;">Read the Blog →</a>
+  </div>
+  <p style="color:var(--t2);font-size:.95rem;margin-bottom:2rem;max-width:560px;line-height:1.75;">
+    35+ in-depth articles on backend engineering — covering Java, Spring Boot, and Microservices
+    for an audience of 370+ developers worldwide.
+  </p>
+  <div class="wgrid">
+    <div class="wcard">
+      <div class="wtopic">Architecture</div>
+      <div class="wtit">Microservice Communication Patterns: REST vs Kafka vs gRPC</div>
+      <div class="wmeta">Spring Boot · Distributed Systems</div>
+    </div>
+    <div class="wcard">
+      <div class="wtopic">Performance</div>
+      <div class="wtit">SQL Optimisation Techniques for High-Traffic FinTech APIs</div>
+      <div class="wmeta">PostgreSQL · Spring Data JPA</div>
+    </div>
+    <div class="wcard">
+      <div class="wtopic">Reliability</div>
+      <div class="wtit">Circuit Breakers &amp; Fault Tolerance with Resilience4j</div>
+      <div class="wmeta">Spring Boot · Resilience4j</div>
+    </div>
+    <div class="wcard">
+      <div class="wtopic">Security</div>
+      <div class="wtit">Production-Grade JWT Auth in Spring Boot Microservices</div>
+      <div class="wmeta">Spring Security · Java</div>
+    </div>
+    <div class="wcard">
+      <div class="wtopic">Testing</div>
+      <div class="wtit">Test-Driven Development in Java: From Unit to Integration</div>
+      <div class="wmeta">JUnit · Mockito · TDD</div>
+    </div>
+    <div class="wcard">
+      <div class="wtopic">DevOps</div>
+      <div class="wtit">Dockerising Spring Boot Apps: A Production Checklist</div>
+      <div class="wmeta">Docker · GitHub Actions · CI/CD</div>
+    </div>
+  </div>
+  <p style="color:var(--t3);font-size:.72rem;font-family:'JetBrains Mono',monospace;margin-top:1.25rem;">
+    * Titles are representative of covered topics. Visit javajams.org for published articles.
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section class="sec sec-alt" id="contact">
+  <div class="con-inner">
+    <div class="ey" style="text-align:center;">Contact</div>
+    <h2 class="sh" style="text-align:center;">Let's work together</h2>
+    <p class="con-sub">
+      I am currently open to global remote and visa-sponsored opportunities at the Senior Engineer or Solutions Architect level. Whether you have a complex distributed systems challenge, a consulting project, or just want to connect—my inbox is open.
+    </p>
+    <div class="con-grid">
+      <a href="mailto:eidan.khan659@gmail.com" class="con-btn">✉️&nbsp; Email Me</a>
+      <a href="https://linkedin.com/in/eidancodez" target="_blank" rel="noopener" class="con-btn">💼&nbsp; LinkedIn</a>
+      <a href="https://github.com/eidankhan" target="_blank" rel="noopener" class="con-btn">🐙&nbsp; GitHub</a>
+      <a href="https://medium.com/@eidankhan65" target="_blank" rel="noopener" class="con-btn">✍️&nbsp; Blog</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">© 2026 Eidan Khan · Built with precision</div>
+  <ul class="fl">
+    <li><a href="#home">Top</a></li>
+    <li><a href="mailto:eidan.khan659@gmail.com">Email</a></li>
+    <li><a href="https://linkedin.com/in/eidancodez" target="_blank">LinkedIn</a></li>
+    <li><a href="https://github.com/eidankhan" target="_blank">GitHub</a></li>
+  </ul>
+</footer>
+
+<script>
+/* ── PARTICLE CANVAS ───────────────────── */
+const cv = document.getElementById('pcanvas');
+const cx = cv.getContext('2d');
+let pts = [];
+
+function resize() {
+  cv.width = window.innerWidth;
+  cv.height = window.innerHeight;
+}
+
+function init() {
+  pts = [];
+  const n = Math.min(Math.floor(cv.width * cv.height / 17000), 80);
+  for (let i = 0; i < n; i++) {
+    pts.push({
+      x: Math.random() * cv.width,
+      y: Math.random() * cv.height,
+      vx: (Math.random() - .5) * .32,
+      vy: (Math.random() - .5) * .32,
+      r: Math.random() * 1.8 + .8
+    });
+  }
+}
+
+function draw() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  const D = 128;
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > cv.width)  p.vx *= -1;
+    if (p.y < 0 || p.y > cv.height) p.vy *= -1;
+    cx.beginPath();
+    cx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    cx.fillStyle = 'rgba(34,211,238,.55)';
+    cx.fill();
+    for (let j = i + 1; j < pts.length; j++) {
+      const q = pts[j];
+      const dx = p.x - q.x, dy = p.y - q.y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < D) {
+        cx.beginPath();
+        cx.moveTo(p.x, p.y);
+        cx.lineTo(q.x, q.y);
+        cx.strokeStyle = `rgba(34,211,238,${(1 - d/D) * .22})`;
+        cx.lineWidth = .6;
+        cx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+
+window.addEventListener('resize', () => { resize(); init(); }, { passive: true });
+resize(); init(); draw();
+
+/* ── TYPING ANIMATION ──────────────────── */
+const phrases = ['FinTech systems.', 'distributed APIs.', 'microservices.', 'things that scale.'];
+let pi = 0, ci = 0, del = false;
+const tel = document.getElementById('typed');
+
+function type() {
+  const ph = phrases[pi];
+  if (!del) {
+    ci++;
+    tel.textContent = ph.slice(0, ci);
+    if (ci === ph.length) { del = true; setTimeout(type, 1900); return; }
+    setTimeout(type, 62);
+  } else {
+    ci--;
+    tel.textContent = ph.slice(0, ci);
+    if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; setTimeout(type, 380); return; }
+    setTimeout(type, 36);
+  }
+}
+type();
+
+/* ── NAV SCROLL ────────────────────────── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
+</script>
+</body>
+</html>
